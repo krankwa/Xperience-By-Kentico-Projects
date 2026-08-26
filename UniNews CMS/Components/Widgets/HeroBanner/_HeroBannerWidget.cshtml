@@ -1,0 +1,23 @@
+﻿@model HeroBannerWidgetViewModel
+
+<section class="hero-banner"
+         @(string.IsNullOrEmpty(Model.ImageUrl)
+                  ? null
+                  : Html.Raw($"style=\"background: url('{Model.ImageUrl}') center/cover no-repeat;\""))>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content text-center text-white">
+        <p class="text-uppercase fw-semibold mb-2" style="letter-spacing:.15em;font-size:.82rem;color:rgba(255,200,100,.85);">
+            <i class="bi bi-broadcast me-1"></i>@Model.EyebrowText
+        </p>
+        <h1 class="fw-bold mb-3">@Model.Title</h1>
+        <p class="lead mb-4 mx-auto">@Model.Subtitle</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="/news" class="btn btn-danger btn-lg px-4 fw-semibold">
+                <i class="bi bi-newspaper me-2"></i>Explore News
+            </a>
+            <a href="/about" class="btn btn-outline-light btn-lg px-4">
+                About Us
+            </a>
+        </div>
+    </div>
+</section>

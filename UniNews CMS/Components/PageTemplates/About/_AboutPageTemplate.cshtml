@@ -1,0 +1,25 @@
+@* <div class="kentico-form-wrap container py-5" style="max-width: 720px;">
+    <editable-area area-identifier="main" />
+</div> *@
+
+<editable-area area-identifier="main" />
+
+@* <section class="py-5 bg-light">
+    <div class="container" style="max-width: 720px;">
+        <div class="text-center mb-4">
+            <p class="text-uppercase fw-semibold mb-2" style="font-size:.8rem;letter-spacing:.12em;color:var(--un-red);">
+                Get In Touch
+            </p>
+            <h2 class="fw-bold" style="color:var(--un-navy);">Contact Us</h2>
+        </div>
+        <form asp-controller="ContactForm" asp-action="Submit" method="post" class="row g-3">
+            @Html.AntiForgeryToken()
+            <div class="col-md-6"><input name="FirstName" class="form-control" placeholder="First name" required /></div>
+            <div class="col-md-6"><input name="LastName" class="form-control" placeholder="Last name" required /></div>
+            <div class="col-12"><input name="Email" type="email" class="form-control" placeholder="Email" required /></div>
+            <div class="col-12"><input name="Subject" class="form-control" placeholder="Subject" required /></div>
+            <div class="col-12"><textarea name="Message" class="form-control" rows="5" placeholder="Message"></textarea></div>
+            <div class="col-12 text-center"><button type="submit" class="btn btn-danger px-4 fw-semibold">Send Message</button></div>
+        </form>
+    </div>
+</section> *@

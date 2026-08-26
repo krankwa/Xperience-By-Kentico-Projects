@@ -1,0 +1,100 @@
+﻿@model ContactFormWidgetViewModel
+
+<section class="py-5" id="contact">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="text-center mb-5">
+                    <h2 class="section-title d-inline-block mx-auto" style="display:block!important;">@Model.Heading</h2>
+                    <p class="text-muted mt-3">@Model.IntroText</p>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+                {
+                    <div class="alert alert-success text-center" role="alert">
+                        <i class="bi bi-check-circle-fill me-2"></i>@Model.SuccessMessage
+                    </div>
+                }
+
+                <div class="contact-card">
+                    <form id="uniNewsContactForm" class="needs-validation"
+                          asp-controller="ContactForm" asp-action="Submit" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label for="firstName" class="form-label fw-medium">
+                                    First Name <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" name="FirstName" class="form-control" id="firstName"
+                                       placeholder="Jane" autocomplete="given-name" required />
+                                <div class="invalid-feedback">Please enter your first name.</div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <label for="lastName" class="form-label fw-medium">
+                                    Last Name <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" name="LastName" class="form-control" id="lastName"
+                                       placeholder="Smith" autocomplete="family-name" required />
+                                <div class="invalid-feedback">Please enter your last name.</div>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="emailAddress" class="form-label fw-medium">
+                                    Email Address <span class="text-danger">*</span>
+                                </label>
+                                <input type="email" name="Email" class="form-control" id="emailAddress"
+                                       placeholder="jane.smith@university.edu" autocomplete="email" required />
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="subject" class="form-label fw-medium">Subject</label>
+                                <select class="form-select" name="Subject" id="subject">
+                                    <option value="">— Select a subject —</option>
+                                    <option value="General Inquiry">General Inquiry</option>
+                                    <option value="Submit a News Tip">Submit a News Tip</option>
+                                    <option value="Advertise with Us">Advertise with Us</option>
+                                    <option value="Request a Correction">Request a Correction</option>
+                                    <option value="Technical Issue">Technical Issue</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="message" class="form-label fw-medium">
+                                    Message <span class="text-danger">*</span>
+                                </label>
+                                <textarea class="form-control" name="Message" id="message" rows="5"
+                                          placeholder="Write your message here…" required></textarea>
+                                <div class="invalid-feedback">Please enter your message.</div>
+                            </div>
+
+                            <div class="col-12 pt-1">
+                                <button type="submit" class="btn btn-submit">
+                                    <i class="bi bi-send-fill me-2"></i>Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function () {
+        var form = document.getElementById('uniNewsContactForm');
+        if (!form) { return; }
+        form.addEventListener('submit', function (e) {
+            // Bootstrap client-side check. If INVALID, block the POST and show messages.
+            // If valid, do NOT preventDefault — let it post to the controller WITH the token.
+            if (!form.checkValidity()) {
+                e.preventDefault();
+                e.stopPropagation();
+                form.classList.add('was-validated');
+            }
+        });
+    })();
+</script>

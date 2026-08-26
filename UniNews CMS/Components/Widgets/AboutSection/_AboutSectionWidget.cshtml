@@ -1,0 +1,25 @@
+﻿@model AboutSectionWidgetViewModel
+
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "https://picsum.photos/seed/uninews-about/700/420" : Model.ImageUrl)"
+                     alt="@Model.Heading"
+                     class="img-fluid rounded-3 shadow"
+                     loading="lazy" />
+            </div>
+            <div class="col-lg-6">
+                <p class="text-uppercase fw-semibold mb-2" style="font-size:.8rem;letter-spacing:.12em;color:var(--un-red);">
+                    @Model.EyebrowText
+                </p>
+                <h2 class="fw-bold mb-3" style="color:var(--un-navy);">@Model.Heading</h2>
+                <p class="text-muted mb-3" style="line-height:1.8;">@Model.BodyParagraph1</p>
+                <p class="text-muted mb-4" style="line-height:1.8;">@Model.BodyParagraph2</p>
+                <a href="@Model.ButtonUrl" class="btn btn-brand px-4">
+                    @Model.ButtonText <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

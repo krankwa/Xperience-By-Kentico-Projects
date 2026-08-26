@@ -1,0 +1,59 @@
+﻿using HomePro;
+using Kentico.Content.Web.Mvc.Routing;
+using Kentico.PageBuilder.Web.Mvc;
+using Kentico.Web.Mvc;
+
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+
+var builder = WebApplication.CreateBuilder(args);
+
+
+// Enable Kentico Xperience features
+builder.Services.AddKentico(features =>
+{
+
+    features.UsePageBuilder(new PageBuilderOptions
+    {
+        ContentTypeNames = new[] {
+        Home.CONTENT_TYPE_NAME,
+        Blog.CONTENT_TYPE_NAME,
+        BlogPost.CONTENT_TYPE_NAME,
+        About.CONTENT_TYPE_NAME,
+        Services.CONTENT_TYPE_NAME,
+        Contact.CONTENT_TYPE_NAME,
+        }
+    });
+    // features.UseActivityTracking();
+    features.UseWebPageRouting();
+    // features.UseEmailStatisticsLogging();
+    // features.UseEmailMarketing();
+});
+
+builder.Services.AddAuthentication();
+// builder.Services.AddAuthorization();
+builder.Services.AddHomeProServices();
+
+builder.Services.AddControllersWithViews();
+
+var app = builder.Build();
+app.InitKentico();
+
+app.UseStaticFiles();
+
+app.UseCookiePolicy();
+
+app.UseAuthentication();
+
+
+app.UseKentico();
+
+// app.UseAuthorization();
+
+app.Kentico().MapRoutes();
+app.MapControllerRoute(
+    name: "NewsletterForm",
+    pattern: "newsletter-form/submit",
+    defaults: new { controller = "NewsletterForm", action = "Submit" });
+
+app.Run();

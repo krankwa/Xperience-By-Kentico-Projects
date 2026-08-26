@@ -1,0 +1,39 @@
+﻿@model BlogSectionWidgetViewModel
+
+<section class="hp-blog">
+    <div class="hp-container">
+        <header class="text-center mb-5 pb-3">
+            <h2 class="hp-h3 hp-text-black mb-3">@Model.Heading</h2>
+            <p class="hp-body-24 hp-text-grey hp-blog__lead mb-0">@Model.Lead</p>
+        </header>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-5">
+            @foreach (var post in Model.Posts)
+            {
+                <div class="col">
+                    <article class="hp-post">
+                        @if (!string.IsNullOrEmpty(post.ThumbnailUrl))
+                        {
+                            <img class="hp-post__thumb" src="@post.ThumbnailUrl" alt="" loading="lazy" />
+                        }
+                        <p class="hp-post__date">@post.Date</p>
+                        <h3 class="hp-h4 hp-post__title">
+                            <a href="@post.Url">@post.Title</a>
+                        </h3>
+                        <p class="hp-post__excerpt">@post.Summary</p>
+                        <ul class="hp-tags list-unstyled">
+                            @foreach (var tag in post.Tags)
+                            {
+                                <li>@tag</li>
+                            }
+                        </ul>
+                    </article>
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-5 pt-3">
+            <a class="hp-link-more" href="@Model.ButtonUrl">@Model.ButtonText <i class="bi bi-chevron-right"></i></a>
+        </div>
+    </div>
+</section>

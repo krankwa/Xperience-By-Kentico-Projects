@@ -1,0 +1,80 @@
+﻿@model ReviewsWidgetViewModel
+
+<section class="hp-review">
+    <div class="hp-container">
+        <h2 class="hp-h3 hp-text-black text-center hp-review__title">@Model.Heading</h2>
+
+        <div id="hpReviews" class="carousel slide hp-review__carousel">
+            <div class="hp-review__stage">
+                <button class="hp-review__nav hp-review__nav--prev" type="button"
+                        data-bs-target="#hpReviews" data-bs-slide="prev" aria-label="Previous review">
+                    <i class="bi bi-arrow-left"></i>
+                </button>
+
+                <div class="carousel-inner">
+                    @for (var index = 0; index < Model.Testimonials.Count; index++)
+                    {
+                        var testimonial = Model.Testimonials[index];
+                        <div class="carousel-item @(index == 0 ? "active" : null)">
+                            @if (!string.IsNullOrEmpty(testimonial.PlatformLogoUrl))
+                            {
+                                <div class="hp-review__platform">
+                                    <img src="@testimonial.PlatformLogoUrl" alt="Review platform" />
+                                </div>
+                            }
+                            <blockquote class="hp-review__quote">@testimonial.Quote</blockquote>
+                            <figcaption class="hp-review__profile">
+                                @if (!string.IsNullOrEmpty(testimonial.AuthorAvatarUrl))
+                                {
+                                    <img class="hp-review__avatar" src="@testimonial.AuthorAvatarUrl"
+                                         alt="" width="76" height="76" />
+                                }
+                                <div>
+                                    <p class="hp-h5 hp-text-black mb-2">@testimonial.AuthorName</p>
+                                    <div class="hp-review__stars" role="img"
+                                         aria-label="Rated @testimonial.Rating out of 5">
+                                        @for (var star = 1; star <= 5; star++)
+                                        {
+                                            <img src="~/img/review/@(star <= testimonial.Rating ? "star-full" : "star-partial").svg" alt="" />
+                                        }
+                                    </div>
+                                </div>
+                            </figcaption>
+                        </div>
+                    }
+                </div>
+
+                <button class="hp-review__nav hp-review__nav--next" type="button"
+                        data-bs-target="#hpReviews" data-bs-slide="next" aria-label="Next review">
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="carousel-indicators hp-review__dots">
+                @for (var index = 0; index < Model.Testimonials.Count; index++)
+                {
+                    <button type="button" data-bs-target="#hpReviews" data-bs-slide-to="@index"
+                            class="@(index == 0 ? "active" : null)"
+                            aria-current="@(index == 0 ? "true" : null)"
+                            aria-label="Review @(index + 1)"></button>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var carousel = document.getElementById('hpReviews');
+        if (!carousel) { return; }
+
+        var prev = carousel.querySelector('.hp-review__nav--prev');
+        var next = carousel.querySelector('.hp-review__nav--next');
+        var last = carousel.querySelectorAll('.carousel-item').length - 1;
+
+        carousel.addEventListener('slid.bs.carousel', function (event) {
+            prev.disabled = event.to === 0;
+            next.disabled = event.to === last;
+        });
+    });
+</script>

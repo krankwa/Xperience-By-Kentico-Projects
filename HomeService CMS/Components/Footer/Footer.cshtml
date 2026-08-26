@@ -1,0 +1,66 @@
+﻿@model FooterViewModel
+
+<footer class="hp-footer">
+    <div class="hp-container hp-footer__inner">
+
+        <div class="hp-newsletter d-flex flex-column flex-lg-row align-items-lg-center">
+            <div class="flex-grow-1">
+                <p class="hp-h5 mb-2">Stay Connected with Our Newsletter</p>
+                <p class="hp-body-18 mb-0">Subscribe to our newsletter to get more news, promo, or news services</p>
+            </div>
+            <form class="hp-newsletter__form d-flex align-items-center"
+                  asp-controller="NewsletterForm" asp-action="Submit" method="post">
+                @Html.AntiForgeryToken()
+                <label class="visually-hidden" for="hpEmail">Email address</label>
+                <input class="form-control" type="email" id="hpEmail" name="email"
+                       placeholder="Enter email address" required />
+                <button class="btn btn-hp btn-hp-primary flex-shrink-0" type="submit">Subscribe</button>
+            </form>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.NewsletterSuccess))
+        {
+            <div class="alert alert-success mt-3 mb-0" role="alert">@Model.NewsletterSuccess</div>
+        }
+
+        <div class="row gy-5 mt-5 pt-4">
+            <div class="col-lg-6">
+                <a class="hp-logo hp-logo--lg mb-4" href="/" aria-label="HomePro home">
+                    <img class="hp-logo__mark" src="~/img/logo/mark-footer.svg" alt="" />
+                    <img class="hp-logo__wordmark" src="~/img/logo/wordmark-footer.svg" alt="HomePro" />
+                </a>
+                <p class="hp-body-18 hp-footer__desc mb-4">
+                    Home Pro is your premier destination for top-notch smart home service and repair.
+                </p>
+                <div class="hp-socials">
+                    @foreach (var social in Model.SocialLinks)
+                    {
+                        <a href="@social.Url" aria-label="@social.Platform">@Html.Raw(social.IconSvgMarkup)</a>
+                    }
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-2 offset-lg-2 hp-footer__menu">
+                <p class="hp-footer__menu-title">Company</p>
+                <ul class="list-unstyled mb-0">
+                    @foreach (var link in Model.CompanyLinks)
+                    {
+                        <li><a href="@link.Url">@link.Name</a></li>
+                    }
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-2 hp-footer__menu">
+                <p class="hp-footer__menu-title">Legal</p>
+                <ul class="list-unstyled mb-0">
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Cookies</a></li>
+                    <li><a href="#">License</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="hp-footer__bar">©2023 HomePro . All rights reserved</div>
+    </div>
+</footer>

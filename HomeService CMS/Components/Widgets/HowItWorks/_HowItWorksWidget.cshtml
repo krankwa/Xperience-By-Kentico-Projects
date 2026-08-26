@@ -1,0 +1,30 @@
+﻿@model HowItWorksWidgetViewModel
+
+<section class="hp-how">
+    <div class="hp-container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img class="hp-how__image" src="@Model.ImageUrl"
+                         alt="HomePro technician on a service call" loading="lazy" />
+                }
+            </div>
+
+            <div class="col-lg-6">
+                <h2 class="hp-h3 hp-text-black mb-5">@Model.Heading</h2>
+
+                <ol class="hp-steps list-unstyled mb-0">
+                    @foreach (var step in Model.Steps)
+                    {
+                        <li>
+                            <span class="hp-steps__num">@(step.StepNumber).</span>
+                            <h3 class="hp-h5 hp-text-black hp-steps__title">@step.Title</h3>
+                            <p class="hp-body-18 hp-text-grey mb-0">@step.Description</p>
+                        </li>
+                    }
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>

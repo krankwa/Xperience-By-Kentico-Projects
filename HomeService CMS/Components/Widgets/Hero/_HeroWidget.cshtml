@@ -1,0 +1,54 @@
+﻿@model HeroWidgetViewModel
+
+<section class="hp-hero">
+    @if (!string.IsNullOrEmpty(Model.LeftImageUrl))
+    {
+        <div class="hp-hero__photo hp-hero__photo--left" aria-hidden="true">
+            <img src="@Model.LeftImageUrl" alt="" />
+            <div class="hp-hero__shadow"></div>
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(Model.RightImageUrl))
+    {
+        <div class="hp-hero__photo hp-hero__photo--right" aria-hidden="true">
+            <img src="@Model.RightImageUrl" alt="" />
+            <div class="hp-hero__shadow"></div>
+        </div>
+    }
+
+    <div class="hp-hero__content">
+        <p class="hp-hero__tagline">
+            @foreach (var word in Model.Tagline.Split('•', System.StringSplitOptions.TrimEntries | System.StringSplitOptions.RemoveEmptyEntries))
+            {
+                <span>@word</span>
+            }
+        </p>
+
+        <h1 class="hp-h2 hp-hero__title">@Model.Title</h1>
+
+        <ul class="hp-hero__features list-unstyled">
+            @foreach (var point in Model.SellingPoints)
+            {
+                <li><img src="~/img/icons/check.svg" alt="" />@point</li>
+            }
+        </ul>
+
+        <a href="@Model.ButtonUrl" class="btn btn-hp btn-hp-primary hp-btn-icon">
+            <span class="hp-btn-icon__label">@Model.ButtonText</span>
+            <span class="hp-btn-icon__circle"><img src="~/img/icons/phone.svg" alt="" /></span>
+        </a>
+    </div>
+
+    <ul class="hp-highlights list-unstyled">
+        @foreach (var highlight in Model.Highlights)
+        {
+            <li>
+                <span class="hp-highlights__icon" aria-hidden="true">@Html.Raw(highlight.IconSvgMarkup)</span>
+                <span>@Html.Raw(@highlight.Label)</span>
+            </li>
+        }
+    </ul>
+
+    <img class="hp-hero__deco hp-hero__deco--left" src="~/img/hero/decoration-left.svg" alt="" aria-hidden="true" />
+    <img class="hp-hero__deco hp-hero__deco--right" src="~/img/hero/decoration-right.svg" alt="" aria-hidden="true" />
+</section>

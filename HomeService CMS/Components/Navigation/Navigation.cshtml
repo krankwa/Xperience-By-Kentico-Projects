@@ -1,0 +1,63 @@
+﻿@model List<NavigationItemViewModel>
+
+@{
+    var currentPath = ViewContext.HttpContext.Request.Path.ToString().TrimEnd('/');
+    string ActiveClass(string url) =>
+        string.Equals(url.TrimEnd('/'), currentPath, StringComparison.OrdinalIgnoreCase)
+            ? " active" : string.Empty;
+}
+
+<nav class="navbar navbar-expand-lg hp-navbar sticky-top">
+    <div class="hp-container-nav d-flex align-items-center justify-content-between">
+        <a class="hp-logo" href="/" aria-label="HomePro home">
+            <img class="hp-logo__mark" src="~/img/logo/mark-nav.svg" alt="" />
+            <img class="hp-logo__wordmark" src="~/img/logo/wordmark-nav.svg" alt="HomePro" />
+        </a>
+
+        <button class="navbar-toggler order-3 d-lg-none" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#hpDrawer"
+                aria-controls="hpDrawer" aria-label="Open navigation">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <div class="d-none d-lg-flex">
+            <ul class="navbar-nav flex-row">
+                @foreach (var item in Model)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link@(ActiveClass(item.Url))" href="@item.Url">@item.Name</a>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <span class="hp-navbar__hours d-none d-lg-inline-flex">
+            <img src="~/img/icons/clock.svg" alt="" />
+            24 Hour Services
+        </span>
+    </div>
+</nav>
+
+<div class="offcanvas offcanvas-end hp-drawer" tabindex="-1" id="hpDrawer" aria-labelledby="hpDrawerLabel">
+    <div class="offcanvas-header">
+        <span class="hp-logo" id="hpDrawerLabel">
+            <img class="hp-logo__mark" src="~/img/logo/mark-nav.svg" alt="" />
+            <img class="hp-logo__wordmark" src="~/img/logo/wordmark-nav.svg" alt="HomePro" />
+        </span>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+        <ul class="navbar-nav mb-4">
+            @foreach (var item in Model)
+            {
+                <li class="nav-item">
+                    <a class="nav-link@(ActiveClass(item.Url))" href="@item.Url">@item.Name</a>
+                </li>
+            }
+        </ul>
+        <span class="hp-navbar-drawer__hours mb-4">
+            <img src="~/img/icons/clock.svg" alt="" />
+            24 Hour Services
+        </span>
+    </div>
+</div>

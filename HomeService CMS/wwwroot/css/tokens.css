@@ -1,0 +1,74 @@
+/* ============================================================
+   HomePro — Design Tokens
+   Source: Figma "Home Services - Website - UI Kit (Community)"
+   file yDLvBOS4h0KUpl4HdydGoI · Landing Page V1 (806:5339)
+   Values pulled from Figma Variables — do not hand-tune.
+   ============================================================ */
+
+:root {
+  /* ── Primary ──────────────────────────────────────────── */
+  --hp-sky:        #15B2F5;   /* Primary/Sky Blue      */
+  --hp-sky-light:  #4AC9FF;   /* newsletter panel      */
+  --hp-navy:       #142257;   /* Primary/Dark Blue 1   */
+  --hp-navy-2:     #1F3584;   /* Primary/Dark Blue 2   */
+
+  /* ── Neutral ──────────────────────────────────────────── */
+  --hp-white:      #FFFFFF;   /* Neutural/White        */
+  --hp-black:      #171921;   /* Neutural/Black        */
+  --hp-grey-1:     #545971;   /* Neutural/Grey 1       */
+  --hp-grey-3:     #9EA3B5;   /* Neutural/Grey 3       */
+  --hp-grey-light: #F3F5F9;   /* Neutural/Light Grey   */
+  --hp-grey-soft:  #E3E6F0;   /* Neutural/Soft Grey    */
+
+  /* ── System ───────────────────────────────────────────── */
+  --hp-yellow:     #FFA928;   /* System/Yellow         */
+
+  /* ── Typography ───────────────────────────────────────── */
+  --hp-font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* ── Layout ───────────────────────────────────────────── */
+  --hp-container:     1440px;  /* 1920 canvas − 240px gutters   */
+  --hp-container-nav: 1600px;  /* 1920 canvas − 160px gutters   */
+  --hp-radius:        24px;
+  --hp-radius-pill:   60px;
+}
+
+/* ── Type scale ─────────────────────────────────────────────
+   Each class maps 1:1 to a Figma text style. Desktop sizes are
+   the Figma values; they step down below lg so a 64px H2 does
+   not overflow a phone.
+   ────────────────────────────────────────────────────────── */
+
+.hp-h2 { font-size: 64px; line-height: 76px; font-weight: 800; }
+.hp-h3 { font-size: 52px; line-height: 64px; font-weight: 700; }
+.hp-h4 { font-size: 32px; line-height: 40px; font-weight: 700; }
+.hp-h5 { font-size: 24px; line-height: 32px; font-weight: 700; }
+.hp-h6 { font-size: 20px; line-height: 28px; font-weight: 700; }
+
+.hp-body-24 { font-size: 24px; line-height: 36px; font-weight: 400; }
+.hp-body-20 { font-size: 20px; line-height: 32px; font-weight: 400; }
+.hp-body-18 { font-size: 18px; line-height: 28px; font-weight: 400; }
+
+.hp-sub-18  { font-size: 18px; line-height: 24px; font-weight: 600; }
+.hp-sub-14  { font-size: 14px; line-height: 20px; font-weight: 600; }
+
+.hp-btn-24  { font-size: 24px; line-height: 32px; font-weight: 700; }
+.hp-btn-18  { font-size: 18px; line-height: 24px; font-weight: 700; }
+
+@media (max-width: 991.98px) {
+  .hp-h2 { font-size: 40px; line-height: 50px; }
+  .hp-h3 { font-size: 34px; line-height: 44px; }
+  .hp-h4 { font-size: 26px; line-height: 34px; }
+  .hp-h5 { font-size: 20px; line-height: 28px; }
+
+  .hp-body-24 { font-size: 20px; line-height: 30px; }
+  .hp-body-20 { font-size: 18px; line-height: 28px; }
+}
+
+/* ── Color helpers ──────────────────────────────────────── */
+.hp-text-navy  { color: var(--hp-navy); }
+.hp-text-sky   { color: var(--hp-sky); }
+.hp-text-grey  { color: var(--hp-grey-1); }
+.hp-bg-navy    { background-color: var(--hp-navy); }
+.hp-bg-sky     { background-color: var(--hp-sky); }
+.hp-bg-light   { background-color: var(--hp-grey-light); }

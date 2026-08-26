@@ -1,0 +1,40 @@
+﻿@model ProfessionalServicesWidgetViewModel
+
+<section class="hp-professional">
+    <div class="hp-container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <h2 class="hp-h3 hp-text-black mb-4">@Model.Heading</h2>
+                <p class="hp-body-18 hp-text-grey mb-0">@Model.BodyText</p>
+
+                <div class="row hp-checklist mt-5">
+                    <ul class="col-sm-6 list-unstyled mb-0">
+                        @foreach (var feature in Model.Features.Take((Model.Features.Count + 1) / 2))
+                        {
+                            <li><img src="~/img/icons/check.svg" alt="" />@feature</li>
+                        }
+                    </ul>
+                    <ul class="col-sm-6 list-unstyled mb-0">
+                        @foreach (var feature in Model.Features.Skip((Model.Features.Count + 1) / 2))
+                        {
+                            <li><img src="~/img/icons/check.svg" alt="" />@feature</li>
+                        }
+                    </ul>
+                </div>
+
+                <p class="hp-note mt-5">
+                    @Model.NoteText
+                    <a href="tel:@Model.NotePhone.Replace(" ", string.Empty).Replace("(", string.Empty).Replace(")", string.Empty).Replace("-", string.Empty)">@Model.NotePhone</a>
+                </p>
+            </div>
+
+            <div class="col-lg-6">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img class="hp-professional__image" src="@Model.ImageUrl"
+                         alt="Home service professionals at work" loading="lazy" />
+                }
+            </div>
+        </div>
+    </div>
+</section>

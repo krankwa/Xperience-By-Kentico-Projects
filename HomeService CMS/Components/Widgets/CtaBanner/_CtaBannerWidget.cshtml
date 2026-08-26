@@ -1,0 +1,30 @@
+﻿@model CtaBannerWidgetViewModel
+
+<section class="hp-banner">
+    <div class="hp-banner__panel">
+        <div class="hp-banner__inner">
+            <div class="hp-banner__copy">
+                <h2 class="hp-h2 hp-banner__title">@Model.Title</h2>
+
+                <ul class="hp-hero__features hp-banner__features list-unstyled">
+                    @foreach (var sellingPoint in Model.SellingPoints)
+                    {
+                        <li><img src="~/img/icons/check.svg" alt="" />@sellingPoint</li>
+                    }
+                </ul>
+
+                <a href="@Model.ButtonUrl" class="btn btn-hp btn-hp-primary hp-btn-icon">
+                    <span class="hp-btn-icon__label">@Model.ButtonText</span>
+                    <span class="hp-btn-icon__circle"><img src="~/img/icons/phone.svg" alt="" /></span>
+                </a>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <div class="hp-banner__media">
+                    <img src="@Model.ImageUrl" alt="" aria-hidden="true" />
+                </div>
+            }
+        </div>
+    </div>
+</section>

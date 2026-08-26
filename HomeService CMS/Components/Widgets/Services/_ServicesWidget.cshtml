@@ -1,0 +1,31 @@
+﻿@model ServicesWidgetViewModel
+
+<section class="hp-services">
+    <div class="hp-container">
+        <header class="text-center mb-5 pb-3">
+            <h2 class="hp-h3 hp-text-black mb-3">@Model.Heading</h2>
+            <p class="hp-body-18 hp-text-grey hp-services__lead mb-0">@Model.Lead</p>
+        </header>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            @foreach (var card in Model.Cards)
+            {
+                <div class="col">
+                    <article class="hp-service-card">
+                        <span class="hp-service-card__icon" aria-hidden="true">@Html.Raw(card.IconSvgMarkup)</span>
+                        <h3 class="hp-h5 hp-text-black">@card.Title</h3>
+                        <p class="hp-body-18 hp-text-grey mb-0">@card.Description</p>
+                    </article>
+                </div>
+            }
+
+            <div class="col">
+                <article class="hp-service-card hp-service-card--cta">
+                    <p class="hp-h5 mb-1">@Model.CtaTitle</p>
+                    <p class="hp-body-18 mb-0">@Model.CtaText</p>
+                    <a href="@Model.CtaButtonUrl" class="btn btn-hp btn-hp-light hp-btn-24 w-100 mt-4">@Model.CtaButtonText</a>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>

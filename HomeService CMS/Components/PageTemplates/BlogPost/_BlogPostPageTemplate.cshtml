@@ -1,0 +1,41 @@
+﻿@using Kentico.Content.Web.Mvc
+@inject IContentRetriever ContentRetriever
+
+@{
+    var post = await ContentRetriever.RetrieveCurrentPage<BlogPost>(
+        new RetrieveCurrentPageParameters { LinkedItemsMaxLevel = 1 });
+    var thumbnailUrl = post?.Thumbnail?.FirstOrDefault()?.AssetsFile?.Url ?? string.Empty;
+}
+
+@if (post is not null)
+{
+    <article class="hp-container hp-blog" style="">
+        <header class="text-center mb-5 pb-3">
+            <p class="hp-post__date">@post.PublishDate.ToString("dd MMM yyyy")</p>
+            <h1 class="hp-h3 hp-text-black mb-3">@post.Title</h1>
+            @if (!string.IsNullOrEmpty(post.Author))
+            {
+                <p class="hp-body-18 hp-text-grey mb-0">By @post.Author</p>
+            }
+        </header>
+
+        @if (!string.IsNullOrEmpty(thumbnailUrl))
+        {
+            <img class="hp-post__thumb" src="@thumbnailUrl" alt="" />
+        }
+
+        <div class="hp-body-18">
+            @Html.Raw(post.Content)
+        </div>
+
+        @if (!string.IsNullOrEmpty(post.Tags))
+        {
+            <ul class="hp-tags list-unstyled mt-4">
+                @foreach (var tag in post.Tags.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+                {
+                    <li>@tag</li>
+                }
+            </ul>
+        }
+    </article>
+}

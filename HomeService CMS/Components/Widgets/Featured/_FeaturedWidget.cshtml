@@ -1,0 +1,36 @@
+﻿@model FeaturedWidgetViewModel
+
+<section class="hp-featured">
+    <div class="hp-container">
+        <div class="hp-featured__panel">
+            <img class="hp-featured__deco hp-featured__deco--left" src="~/img/sections/featured-deco-left.svg" alt="" aria-hidden="true" />
+            <img class="hp-featured__deco hp-featured__deco--right" src="~/img/sections/featured-deco-right.svg" alt="" aria-hidden="true" />
+
+            <div class="row align-items-end g-4 g-xl-5">
+                <div class="col-lg-5">
+                    <h2 class="hp-h3 mb-0">@Model.Heading</h2>
+                </div>
+                <div class="col-lg-7">
+                    <p class="hp-body-18 hp-featured__lead mb-0">@Model.Lead</p>
+                </div>
+            </div>
+
+            <hr class="hp-featured__rule" />
+
+            <div class="row row-cols-1 row-cols-lg-2 hp-featured__grid">
+                @foreach (var card in Model.Cards)
+                {
+                    <div class="col">
+                        <article class="hp-feature">
+                            <span class="hp-feature__icon" aria-hidden="true">@Html.Raw(card.IconSvgMarkup)</span>
+                            <div>
+                                <h3 class="hp-h5 mb-2">@card.Title</h3>
+                                <p class="hp-body-18 mb-0">@card.Description</p>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

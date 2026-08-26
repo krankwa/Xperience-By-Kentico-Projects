@@ -1,0 +1,40 @@
+﻿@model FAQWidgetViewModel
+
+<section class="hp-faq">
+    <div class="hp-container">
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <h2 class="hp-h3 hp-text-black hp-faq__title">@Model.Heading</h2>
+                <p class="hp-faq__help">
+                    @Model.HelpText <a href="@Model.HelpLinkUrl">@Model.HelpLinkText</a>
+                </p>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="accordion hp-accordion" id="hpFaq">
+                    @for (var index = 0; index < Model.Entries.Count; index++)
+                    {
+                        var entry = Model.Entries[index];
+                        var collapseId = $"faq{index + 1}";
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button @(index == 0 ? null : "collapsed")"
+                                        type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#@collapseId"
+                                        aria-expanded="@(index == 0 ? "true" : "false")"
+                                        aria-controls="@collapseId">
+                                    @entry.Question
+                                </button>
+                            </h3>
+                            <div id="@collapseId"
+                                 class="accordion-collapse collapse @(index == 0 ? "show" : null)"
+                                 data-bs-parent="#hpFaq">
+                                <div class="accordion-body">@entry.Answer</div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

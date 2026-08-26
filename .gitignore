@@ -1,0 +1,32 @@
+# ── .NET build output ──────────────────────────────────────
+[Bb]in/
+[Oo]bj/
+artifacts/
+*.user
+*.suo
+*.cache
+
+# ── Visual Studio / Rider ──────────────────────────────────
+.vs/
+.idea/
+*.userprefs
+
+# ── Xperience by Kentico runtime data ──────────────────────
+**/App_Data/AzureCache/
+**/App_Data/AzureTemp/
+**/App_Data/CMSTemp/
+**/App_Data/persistent/
+
+# ── Local databases / secrets ──────────────────────────────
+*.mdf
+*.ldf
+appsettings.Development.json
+appsettings.Local.json
+
+# ── Node ───────────────────────────────────────────────────
+node_modules/
+
+# ── OS / editor noise ──────────────────────────────────────
+Thumbs.db
+desktop.ini
+.DS_Store

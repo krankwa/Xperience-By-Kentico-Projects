@@ -1,0 +1,170 @@
+﻿@model CourseCardsWidgetViewModel
+
+@functions {
+    string PageUrl(int page)
+    {
+        var category = string.IsNullOrEmpty(Model.ActiveCategory)
+            ? string.Empty
+            : $"category={Uri.EscapeDataString(Model.ActiveCategory)}&";
+        var duration = string.IsNullOrEmpty(Model.ActiveDuration)
+            ? string.Empty
+            : $"duration={Uri.EscapeDataString(Model.ActiveDuration)}&";
+        return $"?{category}{duration}page={page}";
+    }
+}
+
+@switch (Model.DisplayMode)
+{
+    case "grid":
+        <!-- Courses grid (course.html) -->
+        <div class="container-fluid py-5">
+            <div class="container py-5">
+                <div class="row mx-0 justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="section-title text-center position-relative mb-5">
+                            <h6 class="d-inline-block position-relative text-secondary text-uppercase pb-2">@Model.EyebrowText</h6>
+                            <h1 class="display-4">@Model.Title</h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    @if (!string.IsNullOrEmpty(Model.ActiveCategory) || !string.IsNullOrEmpty(Model.ActiveDuration))
+                    {
+                        <div class="col-12 text-center mb-4">
+                            @if (!string.IsNullOrEmpty(Model.ActiveCategory))
+                            {
+                                <span class="btn btn-outline-primary disabled mr-2">Category: @Model.ActiveCategory</span>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.ActiveDuration))
+                            {
+                                <span class="btn btn-outline-primary disabled mr-2">Duration: @Model.ActiveDuration</span>
+                            }
+                            <a class="btn btn-primary" href="?">Show all courses</a>
+                        </div>
+                    }
+                    @foreach (var course in Model.Courses)
+                    {
+                        <div class="col-lg-4 col-md-6 pb-4">
+                            <a class="courses-list-item position-relative d-block overflow-hidden mb-2" href="@course.Url">
+                                <img class="img-fluid" src="@course.ImageUrl" alt="@course.Title">
+                                <div class="courses-text">
+                                    <h4 class="text-center text-white px-3">@course.Title</h4>
+                                    <div class="border-top w-100 mt-3">
+                                        <div class="d-flex justify-content-between p-4">
+                                            <span class="text-white"><i class="fa fa-user mr-2"></i>@course.Instructor</span>
+                                            <span class="text-white"><i class="fa fa-star mr-2"></i>@course.Rating.ToString("0.#") <small>(@course.ReviewCount)</small></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    }
+                    @if (Model.TotalPages > 1)
+                    {
+                        <div class="col-12">
+                            <nav aria-label="Page navigation">
+                                <ul class="pagination pagination-lg justify-content-center mb-0">
+                                    <li class="page-item @(Model.Page <= 1 ? "disabled" : null)">
+                                        <a class="page-link rounded-0" href="@PageUrl(Model.Page - 1)" aria-label="Previous">
+                                            <span aria-hidden="true">&laquo;</span>
+                                            <span class="sr-only">Previous</span>
+                                        </a>
+                                    </li>
+                                    @for (var p = 1; p <= Model.TotalPages; p++)
+                                    {
+                                        <li class="page-item @(p == Model.Page ? "active" : null)">
+                                            <a class="page-link" href="@PageUrl(p)">@p</a>
+                                        </li>
+                                    }
+                                    <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : null)">
+                                        <a class="page-link rounded-0" href="@PageUrl(Model.Page + 1)" aria-label="Next">
+                                            <span aria-hidden="true">&raquo;</span>
+                                            <span class="sr-only">Next</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        break;
+
+    case "related":
+        <!-- Related courses carousel (detail.html) -->
+        <h2 class="mb-3">@Model.Title</h2>
+        <div class="owl-carousel related-carousel position-relative" style="padding: 0 30px;">
+            @foreach (var course in Model.Courses)
+            {
+                <a class="courses-list-item position-relative d-block overflow-hidden mb-2" href="@course.Url">
+                    <img class="img-fluid" src="@course.ImageUrl" alt="@course.Title">
+                    <div class="courses-text">
+                        <h4 class="text-center text-white px-3">@course.Title</h4>
+                        <div class="border-top w-100 mt-3">
+                            <div class="d-flex justify-content-between p-4">
+                                <span class="text-white"><i class="fa fa-user mr-2"></i>@course.Instructor</span>
+                                <span class="text-white"><i class="fa fa-star mr-2"></i>@course.Rating.ToString("0.#") <small>(@course.ReviewCount)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+        break;
+
+    case "recent":
+        <!-- Recent courses list (detail.html sidebar) -->
+        <div class="mb-5">
+            <h2 class="mb-4">@Model.Title</h2>
+            @foreach (var course in Model.Courses)
+            {
+                var isLast = course == Model.Courses[^1];
+                <a class="d-flex align-items-center text-decoration-none@(isLast ? null : " mb-4")" href="@course.Url">
+                    <img class="img-fluid rounded courses-thumb" src="@course.ImageUrl" alt="@course.Title">
+                    <div class="pl-3">
+                        <h6>@course.Title</h6>
+                        <div class="d-flex">
+                            <small class="text-body mr-3"><i class="fa fa-user text-primary mr-2"></i>@course.Instructor</small>
+                            <small class="text-body"><i class="fa fa-star text-primary mr-2"></i>@course.Rating.ToString("0.#") (@course.ReviewCount)</small>
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+        break;
+
+    default:
+        <!-- Courses carousel (index.html) -->
+        <div class="container-fluid px-0 py-5">
+            <div class="row mx-0 justify-content-center pt-5">
+                <div class="col-lg-6">
+                    <div class="section-title text-center position-relative mb-4">
+                        <h6 class="d-inline-block position-relative text-secondary text-uppercase pb-2">@Model.EyebrowText</h6>
+                        <h1 class="display-4">@Model.Title</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="owl-carousel courses-carousel">
+                @foreach (var course in Model.Courses)
+                {
+                    <div class="courses-item position-relative">
+                        <img class="img-fluid" src="@course.ImageUrl" alt="@course.Title">
+                        <div class="courses-text">
+                            <h4 class="text-center text-white px-3">@course.Title</h4>
+                            <div class="border-top w-100 mt-3">
+                                <div class="d-flex justify-content-between p-4">
+                                    <span class="text-white"><i class="fa fa-user mr-2"></i>@course.Instructor</span>
+                                    <span class="text-white"><i class="fa fa-star mr-2"></i>@course.Rating.ToString("0.#") <small>(@course.ReviewCount)</small></span>
+                                </div>
+                            </div>
+                            <div class="w-100 bg-white text-center p-4">
+                                <a class="btn btn-primary" href="@course.Url">Course Detail</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+        break;
+}

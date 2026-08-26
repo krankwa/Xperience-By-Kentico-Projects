@@ -1,0 +1,66 @@
+﻿@model SignupCtaWidgetViewModel
+
+<!-- Signup CTA Start -->
+<div class="container-fluid px-0">
+    <div class="row justify-content-center bg-image mx-0 mb-5">
+        <div class="col-lg-6 py-5">
+            <div class="bg-white p-5 my-5">
+                <h1 class="text-center mb-4">@Model.Heading</h1>
+
+                @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+                {
+                    <div class="alert alert-success text-center" role="alert">@Model.SuccessMessage</div>
+                }
+
+                <form id="edukateSignupForm" class="needs-validation"
+                      asp-controller="SignUpForm" asp-action="Submit" method="post" novalidate>
+                    @Html.AntiForgeryToken()
+                    <div class="form-row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <input type="text" name="Name" class="form-control bg-light border-0" placeholder="Your Name" style="padding: 30px 20px;" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <input type="email" name="Email" class="form-control bg-light border-0" placeholder="Your Email" style="padding: 30px 20px;" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <select name="Course" class="custom-select bg-light border-0 px-3" style="height: 60px;" required>
+                                    <option value="" selected>Select A courses</option>
+                                    @foreach (var courseTitle in Model.CourseTitles)
+                                    {
+                                        <option value="@courseTitle">@courseTitle</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <button class="btn btn-primary btn-block" type="submit" style="height: 60px;">@Model.ButtonText</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Signup CTA End -->
+
+<script>
+    (function () {
+        var form = document.getElementById('edukateSignupForm');
+        if (!form) { return; }
+        form.addEventListener('submit', function (e) {
+            //block the POST when invalid; when valid, post WITH the anti-forgery token
+            if (!form.checkValidity()) {
+                e.preventDefault();
+                e.stopPropagation();
+                form.classList.add('was-validated');
+            }
+        });
+    })();
+</script>

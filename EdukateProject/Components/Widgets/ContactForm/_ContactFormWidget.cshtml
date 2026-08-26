@@ -1,0 +1,50 @@
+﻿@model ContactFormWidgetViewModel
+
+<div class="section-title position-relative mb-4">
+    <h6 class="d-inline-block position-relative text-secondary text-uppercase pb-2">@Model.EyebrowText</h6>
+    <h1 class="display-4">@Model.Heading</h1>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div class="alert alert-success" role="alert">@Model.SuccessMessage</div>
+}
+
+<div class="contact-form">
+    <form id="edukateContactForm" class="needs-validation"
+          asp-controller="ContactForm" asp-action="Submit" method="post" novalidate>
+        @Html.AntiForgeryToken()
+        <div class="row">
+            <div class="col-6 form-group">
+                <input type="text" name="Name" class="form-control border-top-0 border-right-0 border-left-0 p-0" placeholder="Your Name" required>
+            </div>
+            <div class="col-6 form-group">
+                <input type="email" name="Email" class="form-control border-top-0 border-right-0 border-left-0 p-0" placeholder="Your Email" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <input type="text" name="Subject" class="form-control border-top-0 border-right-0 border-left-0 p-0" placeholder="Subject" required>
+        </div>
+        <div class="form-group">
+            <textarea name="Message" class="form-control border-top-0 border-right-0 border-left-0 p-0" rows="5" placeholder="Message" required></textarea>
+        </div>
+        <div>
+            <button class="btn btn-primary py-3 px-5" type="submit">Send Message</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    (function () {
+        var form = document.getElementById('edukateContactForm');
+        if (!form) { return; }
+        form.addEventListener('submit', function (e) {
+            //block the POST when invalid; when valid, post WITH the anti-forgery token
+            if (!form.checkValidity()) {
+                e.preventDefault();
+                e.stopPropagation();
+                form.classList.add('was-validated');
+            }
+        });
+    })();
+</script>

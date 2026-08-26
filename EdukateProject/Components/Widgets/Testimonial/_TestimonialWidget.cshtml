@@ -1,0 +1,35 @@
+﻿@model TestimonialWidgetViewModel
+
+<!-- Testimonial Start -->
+<div class="container-fluid bg-image py-5" style="margin: 90px 0;">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-5 mb-5 mb-lg-0">
+                <div class="section-title position-relative mb-4">
+                    <h6 class="d-inline-block position-relative text-secondary text-uppercase pb-2">@Model.EyebrowText</h6>
+                    <h1 class="display-4">@Model.Heading</h1>
+                </div>
+                <p class="m-0">@Model.BodyText</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="owl-carousel testimonial-carousel">
+                    @foreach (var testimonial in Model.Testimonials)
+                    {
+                        <div class="bg-white p-5">
+                            <i class="fa fa-3x fa-quote-left text-primary mb-4"></i>
+                            <p>@testimonial.Quote</p>
+                            <div class="d-flex flex-shrink-0 align-items-center mt-4">
+                                <img class="img-fluid mr-4" src="@testimonial.ImageUrl" alt="@testimonial.StudentName">
+                                <div>
+                                    <h5>@testimonial.StudentName</h5>
+                                    <span>@testimonial.FieldOfStudy</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Testimonial End -->

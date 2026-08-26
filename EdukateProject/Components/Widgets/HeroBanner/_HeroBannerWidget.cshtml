@@ -1,0 +1,28 @@
+﻿@model HeroBannerWidgetViewModel
+
+<!-- Header Start -->
+<div class="jumbotron jumbotron-fluid position-relative overlay-bottom" style="margin-bottom: 90px;@(string.IsNullOrEmpty(Model.ImageUrl) ? null : $" background: linear-gradient(rgba(40, 120, 235, 0.9), rgba(40, 120, 235, 0.9)), url('{Model.ImageUrl}') no-repeat center center; background-size: cover;")">
+    <div class="container text-center my-5 py-5">
+        <h1 class="text-white mt-4 mb-4">@Model.Title</h1>
+        <h1 class="text-white display-1 mb-5">@Model.Subtitle</h1>
+        <div class="mx-auto mb-5" style="width: 100%; max-width: 600px;">
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <button class="btn btn-outline-light bg-white text-body px-4 dropdown-toggle" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">Courses</button>
+                    <div class="dropdown-menu">
+                        @foreach (var category in Model.Categories)
+                        {
+                            <a class="dropdown-item" href="#">@category</a>
+                        }
+                    </div>
+                </div>
+                <input type="text" class="form-control border-light" style="padding: 30px 25px;" placeholder="Keyword">
+                <div class="input-group-append">
+                    <button class="btn btn-secondary px-4 px-lg-5">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
